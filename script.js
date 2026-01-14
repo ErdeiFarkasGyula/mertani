@@ -1,4 +1,5 @@
 const quotientInput = document.getElementById('quotientInput');
+const quotientValueDisplay = document.getElementById('qDisplay');
 const displayArea = document.getElementById('displayArea');
 const finiteSumDisplay = document.getElementById('finiteSumDisplay');
 const infiniteSumDisplay = document.getElementById('infiniteSumDisplay');
@@ -27,12 +28,13 @@ function sumTerms(terms) {
 quotientInput.addEventListener('input', () => {
     const terms = calculateFirstNTerms(10);
     displayArea.innerHTML = '';
+    quotientValueDisplay.textContent = quotientInput.value;
 
     for (let i = 0; i < terms.length; i++) {
         let termElement = document.createElement('div');
         termElement.classList.add('zoldPirosGenyo');
 
-        termElement.style.width = Math.abs(terms[i]) * 300 + 'px';
+        termElement.style.width = Math.abs(terms[i]) * 1200 + 'px';
 
         if (i % 2 === 0) {
             termElement.style.backgroundColor = 'lightgreen';
@@ -44,6 +46,6 @@ quotientInput.addEventListener('input', () => {
         displayArea.appendChild(termElement);
     }
 
-    finiteSumDisplay.textContent = 'Finite Sum: ' + sumTerms(terms).toFixed(3);
-    infiniteSumDisplay.textContent = 'Infinite Sum: ' + (terms[0] / (1 - quotientInput.value)).toFixed(3);
+    finiteSumDisplay.textContent = 'Véges összeg(10 tag): ' + sumTerms(terms).toFixed(3);
+    infiniteSumDisplay.textContent = 'Végtelen összeg: ' + (terms[0] / (1 - quotientInput.value)).toFixed(3);
 });
