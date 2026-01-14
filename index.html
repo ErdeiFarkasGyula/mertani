@@ -8,6 +8,22 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <h1>Végtelen mértani sorozatok</h1>
+    <div class="meow">
+        <p>q értéke: <span id="qDisplay"></span></p>
+        <input type="range" id="quotientInput" min="-0.9" max="0.9" step="0.0001" value="0">
+    </div>
 
+    <div class="meow">
+        <h3>Sorozat:1+q+q2+q3+...</h3>
+        <p id="finiteSumDisplay">Véges összeg(10 tag):</p>
+        <p id="infiniteSumDisplay">Végtelen összeg:</p>
+    </div>
+
+    <div id="displayArea">
+
+    </div>
+
+    
 </body>
 </html>
